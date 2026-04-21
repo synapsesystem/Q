@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G's @ KPL — Fine Dining · Hazyview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cring"></div>
+<div class="grain"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#">G's <span>@ KPL</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#experience">Ambience</a></li>
+    <li><a href="#hours">Hours</a></li>
+    <li><a href="#location">Location</a></li>
+  </ul>
+  <a href="#reserve" class="nav-cta">Reserve</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="particles" id="parts"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Hornbill Rd · Hazyview · Mpumalanga</p>
+      <h1 class="hero-title">
+        Taste The<br><em>Art of</em><br>Gathering
+      </h1>
+      <div class="hero-line"></div>
+      <p class="hero-sub">Happy-hour food, great cocktails and vegetarian options crafted in the heart of the Lowveld — open daily until 9 PM.</p>
+      <div class="hero-actions">
+        <a href="#reserve" class="btn-gold">Reserve a Table</a>
+        <a href="#menu" class="btn-outline">Explore Menu</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="hcard-rating">4.1 <span>/ 5</span></div>
+        <div class="hcard-stars">★★★★☆</div>
+        <div class="hcard-reviews">49 Guest Reviews · Google</div>
+        <div class="hcard-div"></div>
+        <div class="hcard-tag">Happy-hour food &amp; cocktails</div>
+        <div class="hcard-tag">Vegetarian options available</div>
+        <div class="hcard-tag">R 400 – 500 per person</div>
+        <div class="hcard-tag">Open daily until 9 PM</div>
+        <button class="hcard-cta" onclick="document.getElementById('reserve').scrollIntoView({behavior:'smooth'})">Book Now →</button>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div>Scroll</div>
+</section>
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="sband-item"><div class="sband-num">4.1★</div><div class="sband-label">Google Rating</div></div>
+  <div class="sband-item"><div class="sband-num">R400–500</div><div class="sband-label">Per Person</div></div>
+  <div class="sband-item"><div class="sband-num">9 PM</div><div class="sband-label">Daily Closing</div></div>
+  <div class="sband-item"><div class="sband-num">Hazyview</div><div class="sband-label">Hornbill Road</div></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-text reveal-l">
+    <p class="section-eyebrow">Our Story</p>
+    <h2 class="section-title">A Place Where<br><em>Moments Linger</em></h2>
+    <p>Nestled beneath thatched ceilings and warm timber beams in Hazyview, G's @ KPL is a destination that blends the rustic soul of Mpumalanga with refined, generous dining.</p>
+    <p>From slow-crafted cocktails to richly plated mains, every visit is shaped by fresh local produce, warm service, and an ambience that feels both intimate and expansive.</p>
+    <div class="about-chips">
+      <div class="chip">Happy Hour Food</div>
+      <div class="chip">Great Cocktails</div>
+      <div class="chip">Vegetarian Options</div>
+      <div class="chip">Private Events</div>
+      <div class="chip">Outdoor Terrace</div>
+      <div class="chip">Family Friendly</div>
+    </div>
+  </div>
+  <div class="about-visual reveal-r">
+    <img class="av-main" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=85" alt="Dining Room"/>
+    <img class="av-inset" src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500&q=85" alt="Cocktail"/>
+    <div class="av-accent"></div>
+    <div class="av-goldline"></div>
+  </div>
+</section>
+
+<div class="gold-div"></div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header reveal">
+    <p class="section-eyebrow">Culinary Highlights</p>
+    <h2 class="section-title">Every Plate <em>Tells a Story</em></h2>
+  </div>
+  <div class="menu-grid reveal">
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=700&q=85" alt="Dessert"/>
+      <div class="menu-grad"></div>
+      <div class="menu-tag">Signature</div>
+      <div class="menu-info">
+        <div class="menu-cat">Desserts</div>
+        <div class="menu-name">Chocolate Orange Verrine</div>
+        <div class="menu-desc">Dark chocolate mousse with orange jelly, wafer spiral and fresh mint — rich and elegant.</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1582475773574-fb88f7b9bcab?w=700&q=85" alt="Cocktail"/>
+      <div class="menu-grad"></div>
+      <div class="menu-tag">Bar Menu</div>
+      <div class="menu-info">
+        <div class="menu-cat">Bar &amp; Cocktails</div>
+        <div class="menu-name">Signature Crafted Drinks</div>
+        <div class="menu-desc">From citrus spritzers to bold whisky-forward pours — every glass crafted with local spirit and care.</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=700&q=85" alt="Mains"/>
+      <div class="menu-grad"></div>
+      <div class="menu-tag">Chef's Pick</div>
+      <div class="menu-info">
+        <div class="menu-cat">Mains</div>
+        <div class="menu-name">Chef's Daily Selection</div>
+        <div class="menu-desc">Market-driven plates: rich stews, grilled meats, and vibrant vegetarian bowls from the Lowveld larder.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="exp-mosaic reveal-l">
+    <div class="exp-img exp-img-t">
+      <img src="https://images.unsplash.com/photo-1592861956120-e524fc739696?w=700&q=80" alt="Interior"/>
+    </div>
+    <div class="exp-img exp-img-s">
+      <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500&q=80" alt="Dining"/>
+    </div>
+    <div class="exp-img exp-img-s">
+      <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=500&q=80" alt="Ambience"/>
+    </div>
+  </div>
+  <div class="exp-content reveal-r">
+    <p class="section-eyebrow">The Atmosphere</p>
+    <h2 class="section-title light">Warm Wood,<br><em>Open Skies</em></h2>
+    <p>High thatched ceilings, rich timber, and candlelit tables create an ambience that is simultaneously intimate and grand — inviting you to slow down.</p>
+    <p>Whether it's a milestone celebration or a quiet midweek dinner, the setting speaks of warmth, generosity, and the Lowveld spirit.</p>
+    <div class="exp-stats">
+      <div class="estat"><div class="estat-num">49</div><div class="estat-label">Happy Reviewers</div></div>
+      <div class="estat"><div class="estat-num">4.1★</div><div class="estat-label">Google Score</div></div>
+      <div class="estat"><div class="estat-num">R400</div><div class="estat-label">Starting Price</div></div>
+      <div class="estat"><div class="estat-num">9 PM</div><div class="estat-label">Daily Close</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS -->
+<section id="hours">
+  <p class="section-eyebrow hours-ey reveal">Visit Us</p>
+  <h2 class="section-title reveal" style="text-align:center">Hours &amp; <em>Opening Times</em></h2>
+  <div class="hours-grid reveal">
+    <div class="hblock"><div class="hday">Monday – Thursday</div><div class="htime">11:00 – 21:00</div></div>
+    <div class="hblock"><div class="hday">Friday – Saturday</div><div class="htime">11:00 – 22:00</div></div>
+    <div class="hblock"><div class="hday">Sunday</div><div class="htime">10:00 – 20:00</div></div>
+  </div>
+  <div class="reveal" style="text-align:center">
+    <div class="open-pill"><div class="open-dot"></div> Open Now · Closes 9 PM</div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section id="reserve">
+  <div class="reserve-inner">
+    <p class="section-eyebrow reveal">Reservations</p>
+    <h2 class="section-title light reveal">Secure Your <em>Table</em></h2>
+    <p class="reveal">We'd love to have you. Fill in your details and our team will confirm your booking shortly.</p>
+    <form class="rform reveal" onsubmit="handleBook(event)">
+      <input type="text" placeholder="Full Name" required/>
+      <input type="tel" placeholder="Phone Number" required/>
+      <input type="email" placeholder="Email Address" class="full"/>
+      <input type="date" required/>
+      <select required>
+        <option value="" disabled selected>Preferred Time</option>
+        <option>11:00</option><option>12:00</option><option>13:00</option>
+        <option>14:00</option><option>17:00</option><option>18:00</option>
+        <option>19:00</option><option>20:00</option>
+      </select>
+      <select required class="full">
+        <option value="" disabled selected>Number of Guests</option>
+        <option>1 Guest</option><option>2 Guests</option><option>3 Guests</option>
+        <option>4 Guests</option><option>5 Guests</option><option>6+ Guests</option>
+      </select>
+      <button type="submit" class="rform-sub"><span id="btnlbl">Confirm Reservation</span></button>
+    </form>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<div id="location">
+  <div class="loc-panel reveal-l">
+    <p class="section-eyebrow">Find Us</p>
+    <h2 class="section-title light">Come <em>Visit</em></h2>
+    <div class="loc-items">
+      <div class="loc-row">
+        <div class="loc-icon">📍</div>
+        <div><div class="loc-label">Address</div><div class="loc-value">Hornbill Rd, Hazyview, 1242<br>Mpumalanga, South Africa</div></div>
+      </div>
+      <div class="loc-row">
+        <div class="loc-icon">⏰</div>
+        <div><div class="loc-label">Today's Hours</div><div class="loc-value">Open · Closes 9:00 PM</div></div>
+      </div>
+      <div class="loc-row">
+        <div class="loc-icon">💬</div>
+        <div><div class="loc-label">WhatsApp</div><div class="loc-value">Message us for reservations &amp; enquiries</div></div>
+      </div>
+      <div class="loc-row">
+        <div class="loc-icon">💳</div>
+        <div><div class="loc-label">Price Range</div><div class="loc-value">R 400 – 500 per person</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="loc-map reveal-r">
+    <div class="map-ui">
+      <div class="pin-wrap">
+        <div class="pin-r"></div><div class="pin-r"></div><div class="pin-r"></div>
+        <div class="pin-core"></div>
+      </div>
+      <div class="map-addr">Hornbill Rd · Hazyview · 1242</div>
+      <a class="map-btn" href="https://maps.google.com/?q=Hornbill+Rd+Hazyview+1242" target="_blank">Get Directions →</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">G's <span>@ KPL</span></div>
+      <div class="footer-tagline">Where food becomes memory. Serving the heart of Hazyview, Mpumalanga, on Hornbill Road.</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigate</div>
+      <ul class="footer-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#experience">Atmosphere</a></li>
+        <li><a href="#hours">Opening Hours</a></li>
+        <li><a href="#reserve">Reservations</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="#">Hornbill Rd, Hazyview 1242</a></li>
+        <li><a href="#">WhatsApp Enquiries</a></li>
+        <li><a href="#">R 400–500 per person</a></li>
+        <li><a href="#">Mon–Sun · Until 9 PM</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 G's @ KPL · Hazyview, Mpumalanga · All Rights Reserved</div>
+
+    <!-- SYNAPSE CREDIT -->
+    <a class="synapse-credit" href="https://synapsesystems.co.za" target="_blank" title="Designed & Built by Synapse Systems">
+      <span class="sc-made">Designed &amp; Built by</span>
+      <div class="sc-sep"></div>
+      <div class="sc-brand">
+        <div class="sc-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="2" fill="#e8b96a"/>
+            <circle cx="5" cy="7" r="1.5" fill="rgba(232,185,106,.5)"/>
+            <circle cx="19" cy="7" r="1.5" fill="rgba(232,185,106,.5)"/>
+            <circle cx="5" cy="17" r="1.5" fill="rgba(232,185,106,.5)"/>
+            <circle cx="19" cy="17" r="1.5" fill="rgba(232,185,106,.5)"/>
+            <line x1="12" y1="12" x2="5" y2="7" stroke="rgba(232,185,106,.4)" stroke-width="1"/>
+            <line x1="12" y1="12" x2="19" y2="7" stroke="rgba(232,185,106,.4)" stroke-width="1"/>
+            <line x1="12" y1="12" x2="5" y2="17" stroke="rgba(232,185,106,.4)" stroke-width="1"/>
+            <line x1="12" y1="12" x2="19" y2="17" stroke="rgba(232,185,106,.4)" stroke-width="1"/>
+          </svg>
+        </div>
+        <div>
+          <div class="sc-name">Synapse Systems</div>
+          <div class="sc-tag">Digital Agency · South Africa</div>
+        </div>
+      </div>
+    </a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
