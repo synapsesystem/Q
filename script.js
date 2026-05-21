@@ -1,112 +1,157 @@
-/* ── CONFIG ── */
-const WA_NUM = "27820649768";
-const wa = msg => window.open(`https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`, '_blank');
+/* ══════════════════════════════════════
+   MASTER OF MASTERS — SCRIPT.JS
+   Cinematic Dark Redesign
+══════════════════════════════════════ */
 
-/* ── MOBILE NAV ── */
-function toggleMenu() {
-  const m = document.getElementById('nav-mobile');
-  m.classList.toggle('open');
+const WA = '27820649768';
+function wa(msg) {
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
 }
 
-/* ── NAV SCROLL EFFECT ── */
-window.addEventListener('scroll', () => {
-  const nav = document.getElementById('nav');
-  if (window.scrollY > 40) {
-    nav.style.boxShadow = '0 4px 32px rgba(0,0,0,0.10)';
-  } else {
-    nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.06)';
-  }
+/* ══ PAGE LOADER ══ */
+window.addEventListener('DOMContentLoaded', () => {
+  const loader   = document.getElementById('loader');
+  const progress = document.getElementById('lp');
+  const text     = document.getElementById('lt');
+
+  const steps = [
+    [0,   'Initialising…'],
+    [25,  'Loading services…'],
+    [55,  'Setting up security…'],
+    [80,  'Almost ready…'],
+    [100, 'Welcome'],
+  ];
+
+  let i = 0;
+  const tick = () => {
+    if (i >= steps.length) {
+      setTimeout(() => loader.classList.add('gone'), 300);
+      return;
+    }
+    const [pct, msg] = steps[i++];
+    progress.style.width = pct + '%';
+    text.textContent = msg;
+    setTimeout(tick, i === steps.length ? 400 : 480);
+  };
+  tick();
 });
 
-/* ── HERO PARTICLES ── */
-(()=>{
-  const canvas = document.getElementById('particles');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  let W, H, pts = [];
+/* ══ CUSTOM CURSOR ══ */
+const cursor      = document.getElementById('cursor');
+const cursorTrail = document.getElementById('cursor-trail');
 
-  function resize() {
-    W = canvas.width = canvas.offsetWidth;
-    H = canvas.height = canvas.offsetHeight;
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  for (let i = 0; i < 50; i++) {
-    pts.push({
-      x: Math.random() * W, y: Math.random() * H,
-      vx: (Math.random() - .5) * 0.35, vy: (Math.random() - .5) * 0.35,
-      r: Math.random() * 2 + 1,
-      o: Math.random() * 0.4 + 0.1,
-      p: Math.random() * Math.PI * 2
-    });
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    pts.forEach(p => {
-      p.x += p.vx; p.y += p.vy; p.p += 0.01;
-      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
-      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
-      const ao = p.o + Math.sin(p.p) * 0.12;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(0,192,100,${ao})`;
-      ctx.fill();
-    });
-    for (let i = 0; i < pts.length; i++) {
-      for (let j = i + 1; j < pts.length; j++) {
-        const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
-        const d = Math.sqrt(dx*dx + dy*dy);
-        if (d < 110) {
-          ctx.beginPath();
-          ctx.moveTo(pts[i].x, pts[i].y);
-          ctx.lineTo(pts[j].x, pts[j].y);
-          ctx.strokeStyle = `rgba(0,192,100,${(1-d/110)*0.07})`;
-          ctx.lineWidth = 0.5;
-          ctx.stroke();
-        }
-      }
-    }
-    requestAnimationFrame(draw);
-  }
-  draw();
-})();
-
-/* ── SCROLL REVEAL ── */
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
-}, { threshold: 0.08 });
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-/* ── CCTV FEED TIMESTAMP CLOCK ── */
-(()=>{
-  const feeds = document.querySelectorAll('.feed-label');
-  if (!feeds.length) return;
-  const timestamps = [
-    () => new Date().toLocaleTimeString('en-ZA'),
-    () => new Date().toLocaleTimeString('en-ZA'),
-    () => new Date().toLocaleTimeString('en-ZA'),
-    () => new Date().toLocaleTimeString('en-ZA'),
-  ];
-  const locations = ['Front Gate', 'Parking Area', 'Back Yard', 'Main Entrance'];
-  feeds.forEach((el, i) => {
-    el.textContent = locations[i];
-    setInterval(() => {
-      el.textContent = `${locations[i]}  ${timestamps[i]()}`;
-    }, 1000);
+if (cursor && window.matchMedia('(hover: hover)').matches) {
+  document.addEventListener('mousemove', e => {
+    cursor.style.left      = e.clientX + 'px';
+    cursor.style.top       = e.clientY + 'px';
+    cursorTrail.style.left = e.clientX + 'px';
+    cursorTrail.style.top  = e.clientY + 'px';
   });
+
+  document.querySelectorAll('a, button, .svc-big, .svc-sm, .combo-card, .pill').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(2.5)';
+      cursor.style.background = '#C9A84C';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+    });
+  });
+}
+
+/* ══ NAV TOGGLE ══ */
+function toggleNav() {
+  const toggle  = document.getElementById('nav-toggle');
+  const drawer  = document.getElementById('drawer');
+  toggle.classList.toggle('open');
+  drawer.classList.toggle('open');
+}
+
+/* ══ NAV SCROLL ══ */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ══ HERO ANIMATED LINES ══ */
+(function heroLines() {
+  const container = document.getElementById('hero-lines');
+  if (!container) return;
+
+  for (let i = 0; i < 8; i++) {
+    const line = document.createElement('div');
+    const isVert = Math.random() > 0.5;
+    const pos    = Math.random() * 100;
+    const dur    = 6 + Math.random() * 8;
+    const delay  = Math.random() * 4;
+
+    Object.assign(line.style, {
+      position:  'absolute',
+      background: 'linear-gradient(to ' + (isVert ? 'bottom' : 'right') + ', transparent, rgba(201,168,76,0.06), transparent)',
+      opacity:   '0',
+      animation: `lineFade ${dur}s ease ${delay}s infinite`,
+      ...(isVert ? {
+        width:  '1px', height: '100%',
+        left:   pos + '%', top: '0',
+      } : {
+        width:  '100%', height: '1px',
+        top:    pos + '%', left: '0',
+      }),
+    });
+    container.appendChild(line);
+  }
+
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes lineFade {
+      0%   { opacity: 0; }
+      30%  { opacity: 1; }
+      70%  { opacity: 1; }
+      100% { opacity: 0; }
+    }
+  `;
+  document.head.appendChild(style);
 })();
 
-/* ── SEND QUOTE VIA WHATSAPP ── */
+/* ══ SCROLL REVEAL ══ */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity   = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll(
+  '.about-inner > *, .spotlight-inner > *, .contact-inner > *, .svc-big, .svc-sm, .combo-card, .why-item, .spf, .ac'
+).forEach(el => {
+  el.style.opacity   = '0';
+  el.style.transform = 'translateY(32px)';
+  el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+  revealObserver.observe(el);
+});
+
+/* ══ CCTV CLOCKS ══ */
+function updateClocks() {
+  const now = new Date().toLocaleTimeString('en-ZA', { hour12: false });
+  ['ct1','ct2','ct3','ct4'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = now;
+  });
+}
+updateClocks();
+setInterval(updateClocks, 1000);
+
+/* ══ SEND QUOTE VIA WHATSAPP ══ */
 function sendQuote() {
-  const name   = document.getElementById('qf-name').value.trim();
-  const phone  = document.getElementById('qf-phone').value.trim();
-  const svc    = document.getElementById('qf-svc').value;
-  const detail = document.getElementById('qf-detail').value.trim();
+  const name   = document.getElementById('fn')?.value.trim();
+  const phone  = document.getElementById('fp')?.value.trim();
+  const svc    = document.getElementById('fs')?.value;
+  const detail = document.getElementById('fd')?.value.trim();
 
   if (!name || !phone) {
-    alert('Please enter your name and WhatsApp number so we can contact you.');
+    alert('Please enter your name and WhatsApp number so we can reach you.');
     return;
   }
 
@@ -128,3 +173,37 @@ Please contact me at your earliest convenience. Thank you!`;
 
   wa(msg);
 }
+
+/* ══ HERO PILLS → WA ══ */
+document.querySelectorAll('.pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    const service = pill.textContent.replace(/[^a-zA-Z &]/g, '').trim();
+    wa(`Hello! I would like a free quote for ${service} from Master of Masters.`);
+  });
+});
+
+/* ══ SMOOTH ANCHOR SCROLL ══ */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const offset = 70;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+
+/* ══ STAGGER REVEAL ON LOAD ══ */
+window.addEventListener('load', () => {
+  document.querySelectorAll('.svc-sm').forEach((el, i) => {
+    el.style.transitionDelay = (i * 0.06) + 's';
+  });
+  document.querySelectorAll('.combo-card').forEach((el, i) => {
+    el.style.transitionDelay = (i * 0.08) + 's';
+  });
+  document.querySelectorAll('.why-item').forEach((el, i) => {
+    el.style.transitionDelay = (i * 0.06) + 's';
+  });
+});
