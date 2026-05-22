@@ -1,301 +1,796 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>G's @ KPL — Fine Dining · Hazyview</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Master of Masters · Mpumalanga's Premier Construction & Security Company</title>
+<meta name="description" content="Master of Masters — Trusted since 2011. CCTV, Electrical, Solar, Plumbing, Aircon, Refrigeration & Building in Mpumalanga."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
 </head>
 <body>
 
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">M²</div>
+    <div class="loader-bar"><div class="loader-progress" id="lp"></div></div>
+    <div class="loader-text" id="lt">Loading…</div>
+  </div>
+</div>
+
+<!-- CURSOR -->
 <div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cring"></div>
-<div class="grain"></div>
+<div class="cursor-trail" id="cursor-trail"></div>
 
 <!-- NAV -->
-<nav id="nav">
-  <a class="nav-logo" href="#">G's <span>@ KPL</span></a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#menu">Menu</a></li>
-    <li><a href="#experience">Ambience</a></li>
-    <li><a href="#hours">Hours</a></li>
-    <li><a href="#location">Location</a></li>
-  </ul>
-  <a href="#reserve" class="nav-cta">Reserve</a>
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#home" class="logo">
+      <span class="logo-mark">M²</span>
+      <div class="logo-text">
+        <span class="logo-name">Master of Masters</span>
+        <span class="logo-since">Est. 2011 · Mpumalanga</span>
+      </div>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#services" class="nav-link">Services</a></li>
+      <li><a href="#security" class="nav-link">Security</a></li>
+      <li><a href="#solar" class="nav-link">Solar</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+      <li>
+        <a href="https://www.masterofmasters.co.za" target="_blank" class="nav-link nav-link--site">
+          Official Site ↗
+        </a>
+      </li>
+    </ul>
+    <button class="nav-quote" onclick="wa('Hello! I need a free quote from Master of Masters.')">
+      <span>Free Quote</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+    <button class="nav-toggle" id="nav-toggle" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </nav>
 
+<!-- MOBILE DRAWER -->
+<div class="drawer" id="drawer">
+  <div class="drawer-inner">
+    <a href="#about" onclick="toggleNav()">About</a>
+    <a href="#services" onclick="toggleNav()">Services</a>
+    <a href="#security" onclick="toggleNav()">Security & CCTV</a>
+    <a href="#solar" onclick="toggleNav()">Solar & Energy</a>
+    <a href="#contact" onclick="toggleNav()">Contact</a>
+    <a href="https://www.masterofmasters.co.za" target="_blank">Official Website ↗</a>
+    <button onclick="wa('Hello! I need a free quote from Master of Masters.')">Get Free Quote on WhatsApp</button>
+  </div>
+</div>
+
 <!-- HERO -->
-<section id="hero">
-  <div class="hero-bg"></div>
-  <div class="particles" id="parts"></div>
-  <div class="hero-inner">
-    <div class="hero-left">
-      <p class="hero-eyebrow">Hornbill Rd · Hazyview · Mpumalanga</p>
-      <h1 class="hero-title">
-        Taste The<br><em>Art of</em><br>Gathering
-      </h1>
-      <div class="hero-line"></div>
-      <p class="hero-sub">Happy-hour food, great cocktails and vegetarian options crafted in the heart of the Lowveld — open daily until 9 PM.</p>
-      <div class="hero-actions">
-        <a href="#reserve" class="btn-gold">Reserve a Table</a>
-        <a href="#menu" class="btn-outline">Explore Menu</a>
-      </div>
+<section class="hero" id="home">
+  <div class="hero-noise"></div>
+  <div class="hero-lines" id="hero-lines"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="eyebrow-line"></span>
+      <span>Mpumalanga's Most Trusted Contractor · Since 2011</span>
+      <span class="eyebrow-line"></span>
     </div>
-    <div class="hero-right">
-      <div class="hero-card">
-        <div class="hcard-rating">4.1 <span>/ 5</span></div>
-        <div class="hcard-stars">★★★★☆</div>
-        <div class="hcard-reviews">49 Guest Reviews · Google</div>
-        <div class="hcard-div"></div>
-        <div class="hcard-tag">Happy-hour food &amp; cocktails</div>
-        <div class="hcard-tag">Vegetarian options available</div>
-        <div class="hcard-tag">R 400 – 500 per person</div>
-        <div class="hcard-tag">Open daily until 9 PM</div>
-        <button class="hcard-cta" onclick="document.getElementById('reserve').scrollIntoView({behavior:'smooth'})">Book Now →</button>
+
+    <h1 class="hero-title">
+      <span class="ht-line" data-delay="0">We Build.</span>
+      <span class="ht-line" data-delay="100">We Protect.</span>
+      <span class="ht-line ht-accent" data-delay="200">We Power You.</span>
+    </h1>
+
+    <p class="hero-sub" data-delay="400">
+      From CCTV security systems and solar energy to electrical, plumbing, aircon and full building construction — one certified team. One call. Total peace of mind.
+    </p>
+
+    <div class="hero-actions" data-delay="600">
+      <button class="btn-hero-primary" onclick="wa('Hello! I would like a free quote from Master of Masters.')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.278 7.041L.785 23.25l4.341-1.397A11.935 11.935 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.374l-.36-.214-3.727 1.2 1.032-3.617-.234-.373A9.818 9.818 0 112 12c0-5.414 4.405-9.818 9.818-9.818 5.414 0 9.818 4.404 9.818 9.818 0 5.413-4.404 9.818-9.818 9.818z"/></svg>
+        WhatsApp Us Now
+      </button>
+      <a href="https://www.masterofmasters.co.za" target="_blank" class="btn-hero-ghost">
+        Visit Official Site ↗
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hstat">
+        <div class="hstat-n">14+</div>
+        <div class="hstat-l">Years of Excellence</div>
+      </div>
+      <div class="hstat-sep"></div>
+      <div class="hstat">
+        <div class="hstat-n">500+</div>
+        <div class="hstat-l">Projects Delivered</div>
+      </div>
+      <div class="hstat-sep"></div>
+      <div class="hstat">
+        <div class="hstat-n">8</div>
+        <div class="hstat-l">Service Categories</div>
+      </div>
+      <div class="hstat-sep"></div>
+      <div class="hstat">
+        <div class="hstat-n">COC</div>
+        <div class="hstat-l">Certified & Registered</div>
       </div>
     </div>
   </div>
-  <div class="scroll-hint"><div class="scroll-line"></div>Scroll</div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+
+  <!-- Floating service pills -->
+  <div class="hero-pills">
+    <div class="pill pill-1">⚡ Electrical</div>
+    <div class="pill pill-2">📷 CCTV Security</div>
+    <div class="pill pill-3">☀️ Solar Energy</div>
+    <div class="pill pill-4">🔧 Plumbing</div>
+    <div class="pill pill-5">❄️ Aircon</div>
+    <div class="pill pill-6">🏗️ Construction</div>
+  </div>
 </section>
 
-<!-- STATS BAND -->
-<div class="stats-band">
-  <div class="sband-item"><div class="sband-num">4.1★</div><div class="sband-label">Google Rating</div></div>
-  <div class="sband-item"><div class="sband-num">R400–500</div><div class="sband-label">Per Person</div></div>
-  <div class="sband-item"><div class="sband-num">9 PM</div><div class="sband-label">Daily Closing</div></div>
-  <div class="sband-item"><div class="sband-num">Hazyview</div><div class="sband-label">Hornbill Road</div></div>
+<!-- MARQUEE TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span>ELECTRICAL</span><span class="t-dot">✦</span>
+    <span>CCTV & SECURITY</span><span class="t-dot">✦</span>
+    <span>SOLAR SYSTEMS</span><span class="t-dot">✦</span>
+    <span>PLUMBING</span><span class="t-dot">✦</span>
+    <span>AIRCON</span><span class="t-dot">✦</span>
+    <span>REFRIGERATION</span><span class="t-dot">✦</span>
+    <span>BUILDING & CONSTRUCTION</span><span class="t-dot">✦</span>
+    <span>GATE MOTORS</span><span class="t-dot">✦</span>
+    <span>COC CERTIFIED</span><span class="t-dot">✦</span>
+    <span>THULAMAHASHE · MPUMALANGA</span><span class="t-dot">✦</span>
+    <!-- duplicate for seamless loop -->
+    <span>ELECTRICAL</span><span class="t-dot">✦</span>
+    <span>CCTV & SECURITY</span><span class="t-dot">✦</span>
+    <span>SOLAR SYSTEMS</span><span class="t-dot">✦</span>
+    <span>PLUMBING</span><span class="t-dot">✦</span>
+    <span>AIRCON</span><span class="t-dot">✦</span>
+    <span>REFRIGERATION</span><span class="t-dot">✦</span>
+    <span>BUILDING & CONSTRUCTION</span><span class="t-dot">✦</span>
+    <span>GATE MOTORS</span><span class="t-dot">✦</span>
+    <span>COC CERTIFIED</span><span class="t-dot">✦</span>
+    <span>THULAMAHASHE · MPUMALANGA</span><span class="t-dot">✦</span>
+  </div>
 </div>
 
 <!-- ABOUT -->
-<section id="about">
-  <div class="about-text reveal-l">
-    <p class="section-eyebrow">Our Story</p>
-    <h2 class="section-title">A Place Where<br><em>Moments Linger</em></h2>
-    <p>Nestled beneath thatched ceilings and warm timber beams in Hazyview, G's @ KPL is a destination that blends the rustic soul of Mpumalanga with refined, generous dining.</p>
-    <p>From slow-crafted cocktails to richly plated mains, every visit is shaped by fresh local produce, warm service, and an ambience that feels both intimate and expansive.</p>
-    <div class="about-chips">
-      <div class="chip">Happy Hour Food</div>
-      <div class="chip">Great Cocktails</div>
-      <div class="chip">Vegetarian Options</div>
-      <div class="chip">Private Events</div>
-      <div class="chip">Outdoor Terrace</div>
-      <div class="chip">Family Friendly</div>
-    </div>
-  </div>
-  <div class="about-visual reveal-r">
-    <img class="av-main" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=85" alt="Dining Room"/>
-    <img class="av-inset" src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500&q=85" alt="Cocktail"/>
-    <div class="av-accent"></div>
-    <div class="av-goldline"></div>
-  </div>
-</section>
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-left">
+        <div class="section-tag">// Who We Are</div>
+        <h2 class="section-heading">More than a contractor.<br><em>A complete solution.</em></h2>
+        <p class="about-body">Master of Masters is a multi-disciplinary construction company with proven capabilities across a wide range of technical fields in the Construction Industry since 2011. With more than a decade of experience and an expert management team, we meet the modern requirements of the South African Construction Industry.</p>
+        <p class="about-body">Based in Bushbuckridge, Mpumalanga — we actively serve homeowners, businesses and commercial clients across the entire region.</p>
 
-<div class="gold-div"></div>
+        <div class="cert-block">
+          <div class="cert-icon">📜</div>
+          <div>
+            <div class="cert-title">We Issue COC — Certificate of Compliance</div>
+            <div class="cert-sub">OFO Code 671101 · SAQA Qualification ID 91761</div>
+          </div>
+        </div>
 
-<!-- MENU -->
-<section id="menu">
-  <div class="menu-header reveal">
-    <p class="section-eyebrow">Culinary Highlights</p>
-    <h2 class="section-title">Every Plate <em>Tells a Story</em></h2>
-  </div>
-  <div class="menu-grid reveal">
-    <div class="menu-card">
-      <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=700&q=85" alt="Dessert"/>
-      <div class="menu-grad"></div>
-      <div class="menu-tag">Signature</div>
-      <div class="menu-info">
-        <div class="menu-cat">Desserts</div>
-        <div class="menu-name">Chocolate Orange Verrine</div>
-        <div class="menu-desc">Dark chocolate mousse with orange jelly, wafer spiral and fresh mint — rich and elegant.</div>
+        <a href="https://www.masterofmasters.co.za" target="_blank" class="about-link">
+          Explore Full Website ↗
+        </a>
       </div>
-    </div>
-    <div class="menu-card">
-      <img src="https://images.unsplash.com/photo-1582475773574-fb88f7b9bcab?w=700&q=85" alt="Cocktail"/>
-      <div class="menu-grad"></div>
-      <div class="menu-tag">Bar Menu</div>
-      <div class="menu-info">
-        <div class="menu-cat">Bar &amp; Cocktails</div>
-        <div class="menu-name">Signature Crafted Drinks</div>
-        <div class="menu-desc">From citrus spritzers to bold whisky-forward pours — every glass crafted with local spirit and care.</div>
+      <div class="about-right">
+        <div class="about-card-grid">
+          <div class="ac" style="--d:0s">
+            <div class="ac-num">14<span>+</span></div>
+            <div class="ac-label">Years Experience</div>
+          </div>
+          <div class="ac ac--accent" style="--d:0.1s">
+            <div class="ac-num">500<span>+</span></div>
+            <div class="ac-label">Happy Clients</div>
+          </div>
+          <div class="ac ac--accent" style="--d:0.15s">
+            <div class="ac-num">8</div>
+            <div class="ac-label">Service Lines</div>
+          </div>
+          <div class="ac" style="--d:0.2s">
+            <div class="ac-num">5yr</div>
+            <div class="ac-label">Workmanship Warranty</div>
+          </div>
+        </div>
+        <div class="about-badge">
+          <div class="ab-dot"></div>
+          <div class="ab-text">Trusted by homes & businesses across Mpumalanga</div>
+        </div>
+        <div class="contact-quick">
+          <a href="tel:+27137731116" class="cq-item">
+            <div class="cq-icon">📞</div>
+            <div>
+              <div class="cq-label">Call Directly</div>
+              <div class="cq-val">+27 13 773 1116</div>
+            </div>
+          </a>
+          <a href="mailto:admin@masterofmasters.co.za" class="cq-item">
+            <div class="cq-icon">✉️</div>
+            <div>
+              <div class="cq-label">Email Us</div>
+              <div class="cq-val">admin@masterofmasters.co.za</div>
+            </div>
+          </a>
+        </div>
       </div>
-    </div>
-    <div class="menu-card">
-      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=700&q=85" alt="Mains"/>
-      <div class="menu-grad"></div>
-      <div class="menu-tag">Chef's Pick</div>
-      <div class="menu-info">
-        <div class="menu-cat">Mains</div>
-        <div class="menu-name">Chef's Daily Selection</div>
-        <div class="menu-desc">Market-driven plates: rich stews, grilled meats, and vibrant vegetarian bowls from the Lowveld larder.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="exp-mosaic reveal-l">
-    <div class="exp-img exp-img-t">
-      <img src="https://images.unsplash.com/photo-1592861956120-e524fc739696?w=700&q=80" alt="Interior"/>
-    </div>
-    <div class="exp-img exp-img-s">
-      <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500&q=80" alt="Dining"/>
-    </div>
-    <div class="exp-img exp-img-s">
-      <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=500&q=80" alt="Ambience"/>
-    </div>
-  </div>
-  <div class="exp-content reveal-r">
-    <p class="section-eyebrow">The Atmosphere</p>
-    <h2 class="section-title light">Warm Wood,<br><em>Open Skies</em></h2>
-    <p>High thatched ceilings, rich timber, and candlelit tables create an ambience that is simultaneously intimate and grand — inviting you to slow down.</p>
-    <p>Whether it's a milestone celebration or a quiet midweek dinner, the setting speaks of warmth, generosity, and the Lowveld spirit.</p>
-    <div class="exp-stats">
-      <div class="estat"><div class="estat-num">49</div><div class="estat-label">Happy Reviewers</div></div>
-      <div class="estat"><div class="estat-num">4.1★</div><div class="estat-label">Google Score</div></div>
-      <div class="estat"><div class="estat-num">R400</div><div class="estat-label">Starting Price</div></div>
-      <div class="estat"><div class="estat-num">9 PM</div><div class="estat-label">Daily Close</div></div>
     </div>
   </div>
 </section>
 
-<!-- HOURS -->
-<section id="hours">
-  <p class="section-eyebrow hours-ey reveal">Visit Us</p>
-  <h2 class="section-title reveal" style="text-align:center">Hours &amp; <em>Opening Times</em></h2>
-  <div class="hours-grid reveal">
-    <div class="hblock"><div class="hday">Monday – Thursday</div><div class="htime">11:00 – 21:00</div></div>
-    <div class="hblock"><div class="hday">Friday – Saturday</div><div class="htime">11:00 – 22:00</div></div>
-    <div class="hblock"><div class="hday">Sunday</div><div class="htime">10:00 – 20:00</div></div>
-  </div>
-  <div class="reveal" style="text-align:center">
-    <div class="open-pill"><div class="open-dot"></div> Open Now · Closes 9 PM</div>
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-bg"></div>
+  <div class="container">
+    <div class="services-head">
+      <div class="section-tag">// What We Do</div>
+      <h2 class="section-heading">Every trade.<br><em>One trusted team.</em></h2>
+      <p class="services-sub">Click any service to get a free quote on WhatsApp — instantly.</p>
+    </div>
+
+    <div class="svc-bento">
+
+      <!-- BIG CARD: CCTV -->
+      <div class="svc-big svc-big--security" onclick="wa('Hello! I need a quote for CCTV Security installation.')">
+        <div class="svc-big-label">Featured Service</div>
+        <div class="svc-big-icon">📷</div>
+        <h3 class="svc-big-title">CCTV & Security Systems</h3>
+        <p class="svc-big-desc">HD cameras, alarm systems, electric fencing, access control, gate motors, fire alarms — fully installed &amp; configured.</p>
+        <ul class="svc-big-list">
+          <li>HD CCTV (day &amp; night vision)</li>
+          <li>Alarm Systems &amp; Electric Fencing</li>
+          <li>Gate Motors &amp; Access Control</li>
+          <li>Intercoms &amp; Garage Doors</li>
+          <li>Fire Alarm Systems</li>
+        </ul>
+        <div class="svc-cta-tag">Get Quote →</div>
+        <div class="svc-big-deco"></div>
+      </div>
+
+      <!-- BIG CARD: SOLAR -->
+      <div class="svc-big svc-big--solar" onclick="wa('Hello! I need a quote for Solar System installation.')">
+        <div class="svc-big-label">⚡ Power Your Future</div>
+        <div class="svc-big-icon">☀️</div>
+        <h3 class="svc-big-title">Solar & Renewable Energy</h3>
+        <p class="svc-big-desc">Never worry about load shedding again. We supply and install complete off-grid &amp; hybrid solar systems.</p>
+        <ul class="svc-big-list">
+          <li>Solar Panels (550W+)</li>
+          <li>Inverters (3KW–5KW+)</li>
+          <li>Lithium Ion Batteries</li>
+          <li>Full PV Installation</li>
+          <li>Kelona Inverter Aircons</li>
+        </ul>
+        <div class="svc-cta-tag">Get Quote →</div>
+        <div class="svc-big-deco"></div>
+      </div>
+
+      <!-- SMALL CARDS -->
+      <div class="svc-sm" onclick="wa('Hello! I need a quote for Electrical work.')">
+        <div class="svc-sm-icon">⚡</div>
+        <div class="svc-sm-title">Electrical</div>
+        <div class="svc-sm-desc">Fault finding, house wiring, appliance repairs &amp; COC certification.</div>
+        <div class="svc-sm-arrow">→</div>
+      </div>
+
+      <div class="svc-sm" onclick="wa('Hello! I need a quote for Plumbing.')">
+        <div class="svc-sm-icon">🔧</div>
+        <div class="svc-sm-title">Plumbing</div>
+        <div class="svc-sm-desc">Bathrooms, en-suites, drains, boreholes &amp; JoJo tanks.</div>
+        <div class="svc-sm-arrow">→</div>
+      </div>
+
+      <div class="svc-sm" onclick="wa('Hello! I need a quote for Air Conditioning.')">
+        <div class="svc-sm-icon">❄️</div>
+        <div class="svc-sm-title">Air Conditioning</div>
+        <div class="svc-sm-desc">All aircon types — domestic &amp; industrial supply, install &amp; service.</div>
+        <div class="svc-sm-arrow">→</div>
+      </div>
+
+      <div class="svc-sm" onclick="wa('Hello! I need a quote for Refrigeration.')">
+        <div class="svc-sm-icon">🧊</div>
+        <div class="svc-sm-title">Refrigeration</div>
+        <div class="svc-sm-desc">Domestic fridge repairs, industrial units &amp; cold storage rebuilds.</div>
+        <div class="svc-sm-arrow">→</div>
+      </div>
+
+      <div class="svc-sm" onclick="wa('Hello! I need a quote for Building and Construction.')">
+        <div class="svc-sm-icon">🏗️</div>
+        <div class="svc-sm-title">Building & Construction</div>
+        <div class="svc-sm-desc">New builds, renovations, tiling, painting, carports &amp; partitions.</div>
+        <div class="svc-sm-arrow">→</div>
+      </div>
+
+      <div class="svc-sm" onclick="wa('Hello! I need a quote for Gate Motors or Garage Motors.')">
+        <div class="svc-sm-icon">🚪</div>
+        <div class="svc-sm-title">Gate & Garage Motors</div>
+        <div class="svc-sm-desc">Supply, install &amp; service. Trade-in available. Residential &amp; commercial.</div>
+        <div class="svc-sm-arrow">→</div>
+      </div>
+
+      <div class="svc-sm" onclick="wa('Hello! I need a quote for House Renovations.')">
+        <div class="svc-sm-icon">🪟</div>
+        <div class="svc-sm-title">Home Renovations</div>
+        <div class="svc-sm-desc">Full home renovations, bathroom accessories, tiling &amp; painting.</div>
+        <div class="svc-sm-arrow">→</div>
+      </div>
+
+    </div>
   </div>
 </section>
 
-<!-- RESERVATION -->
-<section id="reserve">
-  <div class="reserve-inner">
-    <p class="section-eyebrow reveal">Reservations</p>
-    <h2 class="section-title light reveal">Secure Your <em>Table</em></h2>
-    <p class="reveal">We'd love to have you. Fill in your details and our team will confirm your booking shortly.</p>
-    <form class="rform reveal" onsubmit="handleBook(event)">
-      <input type="text" placeholder="Full Name" required/>
-      <input type="tel" placeholder="Phone Number" required/>
-      <input type="email" placeholder="Email Address" class="full"/>
-      <input type="date" required/>
-      <select required>
-        <option value="" disabled selected>Preferred Time</option>
-        <option>11:00</option><option>12:00</option><option>13:00</option>
-        <option>14:00</option><option>17:00</option><option>18:00</option>
-        <option>19:00</option><option>20:00</option>
-      </select>
-      <select required class="full">
-        <option value="" disabled selected>Number of Guests</option>
-        <option>1 Guest</option><option>2 Guests</option><option>3 Guests</option>
-        <option>4 Guests</option><option>5 Guests</option><option>6+ Guests</option>
-      </select>
-      <button type="submit" class="rform-sub"><span id="btnlbl">Confirm Reservation</span></button>
-    </form>
+<!-- SECURITY DETAIL SECTION -->
+<section class="spotlight" id="security">
+  <div class="container">
+    <div class="spotlight-inner">
+      <div class="spotlight-left">
+        <div class="section-tag">// Security Solutions</div>
+        <h2 class="section-heading">Your safety.<br><em>Our priority.</em></h2>
+        <p class="spotlight-body">We design, supply and install complete security ecosystems for homes, businesses and farms across Mpumalanga. Everything is professionally installed, configured and tested — with remote viewing set up on your phone before we leave.</p>
+
+        <div class="sp-features">
+          <div class="spf">
+            <div class="spf-num">01</div>
+            <div>
+              <div class="spf-title">HD CCTV Cameras</div>
+              <div class="spf-desc">Day &amp; night vision, indoor &amp; outdoor, remote viewing via app</div>
+            </div>
+          </div>
+          <div class="spf">
+            <div class="spf-num">02</div>
+            <div>
+              <div class="spf-title">Alarm Systems</div>
+              <div class="spf-desc">Motion sensors, siren, door/window contacts, instant alerts</div>
+            </div>
+          </div>
+          <div class="spf">
+            <div class="spf-num">03</div>
+            <div>
+              <div class="spf-title">Electric Fencing</div>
+              <div class="spf-desc">Energisers, perimeter protection, warning lights &amp; COC</div>
+            </div>
+          </div>
+          <div class="spf">
+            <div class="spf-num">04</div>
+            <div>
+              <div class="spf-title">Access Control</div>
+              <div class="spf-desc">Biometric, intercom, gate motors &amp; garage doors</div>
+            </div>
+          </div>
+          <div class="spf">
+            <div class="spf-num">05</div>
+            <div>
+              <div class="spf-title">Fire Alarm Systems</div>
+              <div class="spf-desc">Smoke detectors, heat sensors, commercial panels</div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-accent" onclick="wa('Hello! I need a CCTV and Security quote from Master of Masters.')">
+          Get a Free Security Quote
+        </button>
+      </div>
+
+      <div class="spotlight-right">
+        <!-- Animated CCTV Monitor -->
+        <div class="monitor">
+          <div class="monitor-header">
+            <div class="mh-dots">
+              <span class="mhd r"></span>
+              <span class="mhd a"></span>
+              <span class="mhd g"></span>
+            </div>
+            <div class="mh-title">SECURITY MONITOR · LIVE</div>
+            <div class="mh-live"><span class="live-dot"></span>LIVE</div>
+          </div>
+          <div class="monitor-grid">
+            <div class="cam-feed cf1">
+              <div class="cf-hud">
+                <span class="cf-id">CAM 01</span>
+                <span class="cf-rec"><span class="rec-blink"></span>REC</span>
+              </div>
+              <div class="cf-scanline"></div>
+              <div class="cf-location">Front Gate</div>
+              <div class="cf-time" id="ct1"></div>
+            </div>
+            <div class="cam-feed cf2">
+              <div class="cf-hud">
+                <span class="cf-id">CAM 02</span>
+                <span class="cf-rec"><span class="rec-blink"></span>REC</span>
+              </div>
+              <div class="cf-scanline"></div>
+              <div class="cf-location">Parking</div>
+              <div class="cf-time" id="ct2"></div>
+            </div>
+            <div class="cam-feed cf3">
+              <div class="cf-hud">
+                <span class="cf-id">CAM 03</span>
+                <span class="cf-rec"><span class="rec-blink"></span>REC</span>
+              </div>
+              <div class="cf-scanline"></div>
+              <div class="cf-location">Back Yard</div>
+              <div class="cf-time" id="ct3"></div>
+            </div>
+            <div class="cam-feed cf4">
+              <div class="cf-hud">
+                <span class="cf-id">CAM 04</span>
+                <span class="cf-rec"><span class="rec-blink"></span>REC</span>
+              </div>
+              <div class="cf-scanline"></div>
+              <div class="cf-location">Main Door</div>
+              <div class="cf-time" id="ct4"></div>
+            </div>
+          </div>
+          <div class="monitor-footer">
+            <span>● 4/4 Online</span>
+            <span>24/7 Recording</span>
+            <span>Remote Access ✓</span>
+          </div>
+        </div>
+        <div class="monitor-badges">
+          <span>✓ Professional Install</span>
+          <span>✓ App Remote View</span>
+          <span>✓ 5-Year Warranty</span>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- LOCATION -->
-<div id="location">
-  <div class="loc-panel reveal-l">
-    <p class="section-eyebrow">Find Us</p>
-    <h2 class="section-title light">Come <em>Visit</em></h2>
-    <div class="loc-items">
-      <div class="loc-row">
-        <div class="loc-icon">📍</div>
-        <div><div class="loc-label">Address</div><div class="loc-value">Hornbill Rd, Hazyview, 1242<br>Mpumalanga, South Africa</div></div>
+<!-- SOLAR SECTION -->
+<section class="solar-section" id="solar">
+  <div class="solar-bg-rays"></div>
+  <div class="container">
+    <div class="solar-head">
+      <div class="section-tag light">// Solar & Renewable Energy</div>
+      <h2 class="section-heading light">Stop paying Eskom.<br><em>Start owning your power.</em></h2>
+      <p class="solar-sub">We supply, install and commission complete off-grid and hybrid solar systems for homes and businesses across Mpumalanga. Beat load shedding permanently.</p>
+    </div>
+
+    <div class="combos">
+      <div class="combo-card">
+        <div class="combo-badge">Combo 1</div>
+        <div class="combo-price">R30,000</div>
+        <div class="combo-name">Starter Pack</div>
+        <ul class="combo-list">
+          <li>24V 3KW Off-Grid Inverter</li>
+          <li>24V 2.5KW Lithium Battery</li>
+          <li>Professional Installation</li>
+        </ul>
+        <button onclick="wa('Hello! I am interested in the R30,000 Solar Combo 1 from Master of Masters. Please send me more details.')">Order Now →</button>
       </div>
-      <div class="loc-row">
-        <div class="loc-icon">⏰</div>
-        <div><div class="loc-label">Today's Hours</div><div class="loc-value">Open · Closes 9:00 PM</div></div>
+      <div class="combo-card combo-card--hot">
+        <div class="combo-hot">Most Popular</div>
+        <div class="combo-badge">Combo 2</div>
+        <div class="combo-price">R40,000</div>
+        <div class="combo-name">Power Pack</div>
+        <ul class="combo-list">
+          <li>48V 5KW Off-Grid Inverter</li>
+          <li>48V 5.12KW Lithium Ion Battery (IP6)</li>
+          <li>Professional Installation</li>
+        </ul>
+        <button onclick="wa('Hello! I am interested in the R40,000 Solar Combo 2 from Master of Masters. Please send me more details.')">Order Now →</button>
       </div>
-      <div class="loc-row">
-        <div class="loc-icon">💬</div>
-        <div><div class="loc-label">WhatsApp</div><div class="loc-value">Message us for reservations &amp; enquiries</div></div>
+      <div class="combo-card">
+        <div class="combo-badge">Combo 3</div>
+        <div class="combo-price">R45,000</div>
+        <div class="combo-name">Solar Starter</div>
+        <ul class="combo-list">
+          <li>24V 3KW Off-Grid Inverter</li>
+          <li>24V 2.5KW Lithium Battery</li>
+          <li>5 × 550W Solar Panels</li>
+          <li>Professional Installation</li>
+        </ul>
+        <button onclick="wa('Hello! I am interested in the R45,000 Solar Combo 3 from Master of Masters. Please send me more details.')">Order Now →</button>
       </div>
-      <div class="loc-row">
-        <div class="loc-icon">💳</div>
-        <div><div class="loc-label">Price Range</div><div class="loc-value">R 400 – 500 per person</div></div>
+      <div class="combo-card combo-card--premium">
+        <div class="combo-badge">Combo 4</div>
+        <div class="combo-price">R65,000</div>
+        <div class="combo-name">Full Off-Grid</div>
+        <ul class="combo-list">
+          <li>48V 5KW Off-Grid Inverter</li>
+          <li>48V 5.12KW Lithium Ion Battery (IP6)</li>
+          <li>5 × 550W Solar Panels</li>
+          <li>Professional Installation</li>
+        </ul>
+        <button onclick="wa('Hello! I am interested in the R65,000 Solar Combo 4 from Master of Masters. Please send me more details.')">Order Now →</button>
+      </div>
+    </div>
+
+    <div class="solar-note">
+      <span>✦ Kelona Inverter Air-Conditioners also available — ask for a quote</span>
+      <button onclick="wa('Hello! I am interested in the Kelona Inverter Air Conditioner. Please send pricing and details.')">Ask About Kelona Aircon →</button>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US STRIP -->
+<section class="why-strip">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-icon">📝</div>
+        <div class="why-title">Written Quotes</div>
+        <div class="why-desc">No surprise bills. Every job gets a detailed written quote you approve before work starts.</div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🏅</div>
+        <div class="why-title">COC Certified</div>
+        <div class="why-desc">Fully registered. OFO 671101 · SAQA 91761. COC issued on every electrical job.</div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🔨</div>
+        <div class="why-title">All Trades, One Team</div>
+        <div class="why-desc">Security, solar, electrical, plumbing, aircon — one call handles everything. One invoice.</div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">📍</div>
+        <div class="why-title">Locally Based</div>
+        <div class="why-desc">Rolle Road, Thulamahashe. Fast response times across all of Mpumalanga.</div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🛡️</div>
+        <div class="why-title">5-Year Warranty</div>
+        <div class="why-desc">We stand behind our work. 5-year workmanship warranty on every job we complete.</div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">⚡</div>
+        <div class="why-title">Fast Response</div>
+        <div class="why-desc">Message us on WhatsApp and we respond within 2 hours. Quote within 48 hours.</div>
       </div>
     </div>
   </div>
-  <div class="loc-map reveal-r">
-    <div class="map-ui">
-      <div class="pin-wrap">
-        <div class="pin-r"></div><div class="pin-r"></div><div class="pin-r"></div>
-        <div class="pin-core"></div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="contact-left">
+        <div class="section-tag">// Get In Touch</div>
+        <h2 class="section-heading">Let's talk about<br><em>your project.</em></h2>
+        <p class="contact-body">Send us a WhatsApp message or fill in the form and we will respond within 2 hours. Free consultation. No obligation whatsoever.</p>
+
+        <div class="contact-list">
+          <a href="tel:+27137731116" class="cl-item">
+            <div class="cl-icon">📞</div>
+            <div>
+              <div class="cl-label">Call Us</div>
+              <div class="cl-val">+27 13 773 1116</div>
+            </div>
+          </a>
+          <a href="mailto:admin@masterofmasters.co.za" class="cl-item">
+            <div class="cl-icon">✉️</div>
+            <div>
+              <div class="cl-label">Email</div>
+              <div class="cl-val">admin@masterofmasters.co.za</div>
+            </div>
+          </a>
+          <a href="mailto:reception@masterofmasters.co.za" class="cl-item">
+            <div class="cl-icon">📨</div>
+            <div>
+              <div class="cl-label">Reception</div>
+              <div class="cl-val">reception@masterofmasters.co.za</div>
+            </div>
+          </a>
+          <div class="cl-item">
+            <div class="cl-icon">📍</div>
+            <div>
+              <div class="cl-label">Address</div>
+              <div class="cl-val">Next to JZ Motor Spares, Rolle Road, Thulamahashe 1365</div>
+            </div>
+          </div>
+          <div class="cl-item">
+            <div class="cl-icon">🕐</div>
+            <div>
+              <div class="cl-label">Hours</div>
+              <div class="cl-val">Mon–Fri 07:00–17:00 · Sat 08:00–13:00</div>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://www.masterofmasters.co.za" target="_blank" class="official-link">
+          <span>Visit our official website</span>
+          <span class="ol-url">masterofmasters.co.za ↗</span>
+        </a>
       </div>
-      <div class="map-addr">Hornbill Rd · Hazyview · 1242</div>
-      <a class="map-btn" href="https://maps.google.com/?q=Hornbill+Rd+Hazyview+1242" target="_blank">Get Directions →</a>
+
+      <div class="contact-right">
+        <div class="qform">
+          <div class="qform-title">Request a Free Quote</div>
+          <div class="qform-sub">We respond within 2 hours via WhatsApp.</div>
+          <div class="qform-field">
+            <label>Your Name *</label>
+            <input type="text" id="fn" placeholder="Full name"/>
+          </div>
+          <div class="qform-field">
+            <label>WhatsApp Number *</label>
+            <input type="tel" id="fp" placeholder="+27 82 000 0000"/>
+          </div>
+          <div class="qform-field">
+            <label>Service Needed</label>
+            <select id="fs">
+              <option value="">Choose a service…</option>
+              <option>Security &amp; CCTV</option>
+              <option>Solar System / Inverter</option>
+              <option>Electrical</option>
+              <option>Plumbing</option>
+              <option>Air Conditioning</option>
+              <option>Refrigeration</option>
+              <option>Building &amp; Construction</option>
+              <option>Gate / Garage Motor</option>
+              <option>Multiple Services</option>
+            </select>
+          </div>
+          <div class="qform-field">
+            <label>Project Details</label>
+            <textarea id="fd" rows="4" placeholder="Describe your project, location, and any specific requirements…"></textarea>
+          </div>
+          <button class="qform-submit" onclick="sendQuote()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.278 7.041L.785 23.25l4.341-1.397A11.935 11.935 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.374l-.36-.214-3.727 1.2 1.032-3.617-.234-.373A9.818 9.818 0 112 12c0-5.414 4.405-9.818 9.818-9.818 5.414 0 9.818 4.404 9.818 9.818 0 5.413-4.404 9.818-9.818 9.818z"/></svg>
+            Send via WhatsApp
+          </button>
+          <div class="qform-note">Free · No obligation · Reply within 2 hours</div>
+        </div>
+      </div>
     </div>
   </div>
-</div>
+</section>
 
 <!-- FOOTER -->
-<footer>
-  <div class="footer-top">
-    <div>
-      <div class="footer-logo">G's <span>@ KPL</span></div>
-      <div class="footer-tagline">Where food becomes memory. Serving the heart of Hazyview, Mpumalanga, on Hornbill Road.</div>
-    </div>
-    <div>
-      <div class="footer-col-title">Navigate</div>
-      <ul class="footer-links">
-        <li><a href="#about">About Us</a></li>
-        <li><a href="#menu">Menu</a></li>
-        <li><a href="#experience">Atmosphere</a></li>
-        <li><a href="#hours">Opening Hours</a></li>
-        <li><a href="#reserve">Reservations</a></li>
-      </ul>
-    </div>
-    <div>
-      <div class="footer-col-title">Contact</div>
-      <ul class="footer-links">
-        <li><a href="#">Hornbill Rd, Hazyview 1242</a></li>
-        <li><a href="#">WhatsApp Enquiries</a></li>
-        <li><a href="#">R 400–500 per person</a></li>
-        <li><a href="#">Mon–Sun · Until 9 PM</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <div class="footer-copy">© 2025 G's @ KPL · Hazyview, Mpumalanga · All Rights Reserved</div>
-
-    <!-- SYNAPSE CREDIT -->
-    <a class="synapse-credit" href="https://synapsesystems.co.za" target="_blank" title="Designed & Built by Synapse Systems">
-      <span class="sc-made">Designed &amp; Built by</span>
-      <div class="sc-sep"></div>
-      <div class="sc-brand">
-        <div class="sc-icon">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="12" cy="12" r="2" fill="#e8b96a"/>
-            <circle cx="5" cy="7" r="1.5" fill="rgba(232,185,106,.5)"/>
-            <circle cx="19" cy="7" r="1.5" fill="rgba(232,185,106,.5)"/>
-            <circle cx="5" cy="17" r="1.5" fill="rgba(232,185,106,.5)"/>
-            <circle cx="19" cy="17" r="1.5" fill="rgba(232,185,106,.5)"/>
-            <line x1="12" y1="12" x2="5" y2="7" stroke="rgba(232,185,106,.4)" stroke-width="1"/>
-            <line x1="12" y1="12" x2="19" y2="7" stroke="rgba(232,185,106,.4)" stroke-width="1"/>
-            <line x1="12" y1="12" x2="5" y2="17" stroke="rgba(232,185,106,.4)" stroke-width="1"/>
-            <line x1="12" y1="12" x2="19" y2="17" stroke="rgba(232,185,106,.4)" stroke-width="1"/>
-          </svg>
-        </div>
-        <div>
-          <div class="sc-name">Synapse Systems</div>
-          <div class="sc-tag">Digital Agency · South Africa</div>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="fb-mark">M²</div>
+        <div class="fb-info">
+          <div class="fb-name">Master of Masters</div>
+          <div class="fb-sub">General Construction · Est. 2011</div>
+          <div class="fb-cert">OFO 671101 · SAQA 91761</div>
         </div>
       </div>
-    </a>
+
+      <div class="footer-col">
+        <div class="fc-title">Services</div>
+        <a onclick="wa('Quote for Security & CCTV')">Security &amp; CCTV</a>
+        <a onclick="wa('Quote for Solar System')">Solar Systems</a>
+        <a onclick="wa('Quote for Electrical work')">Electrical</a>
+        <a onclick="wa('Quote for Plumbing')">Plumbing</a>
+        <a onclick="wa('Quote for Air Conditioning')">Air Conditioning</a>
+        <a onclick="wa('Quote for Refrigeration')">Refrigeration</a>
+        <a onclick="wa('Quote for Building & Construction')">Building &amp; Construction</a>
+        <a onclick="wa('Quote for Gate Motor')">Gate &amp; Garage Motors</a>
+      </div>
+
+      <div class="footer-col">
+        <div class="fc-title">Contact</div>
+        <a href="tel:+27137731116">+27 13 773 1116</a>
+        <a href="mailto:admin@masterofmasters.co.za">admin@masterofmasters.co.za</a>
+        <a href="mailto:reception@masterofmasters.co.za">reception@masterofmasters.co.za</a>
+        <span>Next to JZ Motor Spares, Rolle Road</span>
+        <span>Thulamahashe 1365, Mpumalanga</span>
+      </div>
+
+      <div class="footer-col">
+        <div class="fc-title">Quick Links</div>
+        <a href="https://www.masterofmasters.co.za" target="_blank">Official Website ↗</a>
+        <a href="https://www.masterofmasters.co.za/our-services/" target="_blank">All Services ↗</a>
+        <a href="https://www.masterofmasters.co.za/contact-us/" target="_blank">Book Online ↗</a>
+        <a onclick="wa('Hello! I need a free quote from Master of Masters.')">WhatsApp Us</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="fb-legal">© 2025 Master of Masters General Construction (Pty) Ltd · All rights reserved</div>
+      <div class="fb-official">
+        <a href="https://www.masterofmasters.co.za" target="_blank">masterofmasters.co.za ↗</a>
+      </div>
+    </div>
   </div>
 </footer>
 
+<!-- WA FLOATING BUTTON -->
+<div class="wa-float" onclick="wa('Hello! I need a free quote from Master of Masters.')">
+  <div class="wa-ring"></div>
+  <div class="wa-ring wa-ring2"></div>
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.278 7.041L.785 23.25l4.341-1.397A11.935 11.935 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.374l-.36-.214-3.727 1.2 1.032-3.617-.234-.373A9.818 9.818 0 112 12c0-5.414 4.405-9.818 9.818-9.818 5.414 0 9.818 4.404 9.818 9.818 0 5.413-4.404 9.818-9.818 9.818z"/></svg>
+  <span class="wa-label">Chat with us</span>
+</div>
+
+<!-- ══════════════════════════════════
+     ASK M² — AI ASSISTANT POD
+     Like "Ask Eevee" in BridgeApp
+══════════════════════════════════ -->
+
+<!-- Floating trigger button -->
+<div class="ai-pod-trigger" id="aiPodTrigger" onclick="toggleAIPod()" title="Ask M² anything">
+  <div class="ai-pod-ring"></div>
+  <div class="ai-pod-ring ai-pod-ring2"></div>
+  <div class="ai-pod-icon">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="8" r="4" fill="white" opacity="0.9"/>
+      <path d="M4 19c0-4 3.6-7 8-7s8 3 8 7" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+      <circle cx="18" cy="6" r="3" fill="#C9A84C"/>
+      <path d="M17 6h2M18 5v2" stroke="#080A0D" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="ai-pod-label">Ask M²</div>
+  <div class="ai-pod-dot"></div>
+</div>
+
+<!-- Chat Window -->
+<div class="ai-pod-window" id="aiPodWindow">
+  <!-- Header -->
+  <div class="ai-pod-header">
+    <div class="ai-pod-avatar">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="8" r="4" fill="white" opacity="0.9"/>
+        <path d="M4 19c0-4 3.6-7 8-7s8 3 8 7" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+        <circle cx="18" cy="6" r="3" fill="#C9A84C"/>
+        <path d="M17 6h2M18 5v2" stroke="#080A0D" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="ai-pod-header-text">
+      <div class="ai-pod-name">Ask M²</div>
+      <div class="ai-pod-status"><span class="ai-status-dot"></span> AI Assistant · Master of Masters</div>
+    </div>
+    <button class="ai-pod-close" onclick="toggleAIPod()">✕</button>
+  </div>
+
+  <!-- Messages -->
+  <div class="ai-pod-messages" id="aiMessages">
+    <div class="ai-msg ai-msg--bot">
+      <div class="ai-msg-bubble">
+        👋 Hello! I'm <strong>M²</strong>, the AI assistant for <strong>Master of Masters</strong>.<br><br>
+        You can ask me anything — our services, prices, how to contact us, where we're based, or what we can build for you. I'm here to help! 😊
+      </div>
+      <div class="ai-msg-time">Just now</div>
+    </div>
+
+    <!-- Quick suggestion chips -->
+    <div class="ai-chips" id="aiChips">
+      <button class="ai-chip" onclick="askChip('What services do you offer?')">📋 What services?</button>
+      <button class="ai-chip" onclick="askChip('How much does CCTV installation cost?')">📷 CCTV prices?</button>
+      <button class="ai-chip" onclick="askChip('Tell me about your solar packages')">☀️ Solar packages</button>
+      <button class="ai-chip" onclick="askChip('How do I contact Master of Masters?')">📞 Contact details</button>
+      <button class="ai-chip" onclick="askChip('Where are you located?')">📍 Where are you?</button>
+      <button class="ai-chip" onclick="askChip('Are you COC certified?')">🏅 Are you certified?</button>
+    </div>
+  </div>
+
+  <!-- Input -->
+  <div class="ai-pod-input-area">
+    <input
+      type="text"
+      id="aiInput"
+      class="ai-pod-input"
+      placeholder="Ask anything about our services…"
+      onkeydown="if(event.key==='Enter') sendAIMessage()"
+      autocomplete="off"
+    />
+    <button class="ai-pod-send" id="aiSendBtn" onclick="sendAIMessage()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+    </button>
+  </div>
+  <div class="ai-pod-footer">Powered by AI · Master of Masters · <a href="https://www.masterofmasters.co.za" target="_blank">masterofmasters.co.za</a></div>
+</div>
+
 <script src="script.js"></script>
+<script src="ai-pod.js"></script>
 </body>
 </html>
